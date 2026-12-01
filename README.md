@@ -41,3 +41,26 @@ Use typed operations, explicit state ownership, bounded queues and replaceable I
 
 Layout: `src/` domain/adapters, `tests/` fixtures, `formal/` models, `bench/` workloads, `docs/` evidence. See [spec](https://github.com/atto-lang/atto-spec) and [POC conformance](https://github.com/atto-poc/atto-poc-conformance).
 <!-- /atto-poc-roadmap-v1 -->
+
+<!-- atto-poc-implementation-v2 -->
+## Detailed implementation design (proposed)
+
+**Components:** Synthetic sensor sources, timestamp aligner, estimator, state history. Explicit ownership, typed interfaces and bounded queues.
+
+### Algorithm and implementation order
+Implement simple 1D/2D tracking with known synthetic truth and bounded Kalman-style update; handle missing/out-of-order observations with explicit policy.
+
+### Executable acceptance workload
+Generate noisy samples, compare estimate to numeric reference and evaluate dropout; reject nonfinite inputs.
+
+### Formal obligations
+Finite state, covariance constraints within numeric tolerance, monotonic published timestamp. Document bounds, assumptions and counterexamples.
+
+### Benchmark
+Estimation error, updates/sec and latency. Pin source/compiler SHAs, workload and executed runner; measure allocations and peak memory.
+
+### Delivery gates
+1. Deterministic Atto fixture and negative tests.
+2. Actual guest integration and bounded-resource/failure tests.
+3. Formal checks and applicable backend parity; report unsupported and NOT_EXECUTED explicitly. AOT and zero-guest-GC require measured evidence.
+<!-- /atto-poc-implementation-v2 -->
